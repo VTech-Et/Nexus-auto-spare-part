@@ -1,0 +1,198 @@
+.registerBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: var(--spacing-lg);
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform var(--transition-base);
+}
+
+.closeButton:hover {
+  transform: scale(1.1);
+}
+
+.closeButton img {
+  width: 24px;
+  height: 24px;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-2xl);
+  overflow: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.signupPage,
+.loginPage {
+  display: none;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.signupPage.active,
+.loginPage.active {
+  display: flex;
+}
+
+.signupPage h1,
+.loginPage h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-align: center;
+}
+
+.error {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: rgba(250, 42, 52, 0.1);
+  border: var(--border-width-base) solid var(--color-primary);
+  border-radius: var(--border-radius-base);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.field label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-700);
+}
+
+.field input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-900);
+  background-color: var(--color-white);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--border-radius-base);
+  transition: all var(--transition-base);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(250, 42, 52, 0.1);
+}
+
+.fieldError {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  margin-top: var(--spacing-xs);
+}
+
+.page form button[type="submit"] {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: var(--border-width-base) solid var(--color-primary);
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin-top: var(--spacing-md);
+}
+
+.page form button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.page form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.medias {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-top: var(--border-width-thin) solid var(--border-color);
+  border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.medias img {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: transform var(--transition-base);
+}
+
+.medias img:hover {
+  transform: scale(1.1);
+}
+
+.signupPage p,
+.loginPage p {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+  text-align: center;
+  margin: 0;
+}
+
+.switchButton {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  padding: 0;
+  transition: color var(--transition-base);
+}
+
+.switchButton:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .page {
+    padding: var(--spacing-lg);
+    max-height: 95vh;
+  }
+
+  .signupPage h1,
+  .loginPage h1 {
+    font-size: var(--font-size-xl);
+  }
+}
