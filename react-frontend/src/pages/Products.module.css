@@ -1,0 +1,167 @@
+.main {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+  padding: var(--spacing-xl) 0;
+}
+
+.searchSection {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding) var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+  border-bottom: var(--border-width-thin) solid var(--border-color);
+  padding-bottom: var(--spacing-lg);
+}
+
+.partStatus h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+
+.searchBar {
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.search {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-900);
+  background-color: var(--color-white);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--border-radius-base);
+  transition: all var(--transition-base);
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(250, 42, 52, 0.1);
+}
+
+.search::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.searchBar button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: var(--border-width-base) solid var(--color-primary);
+  border-radius: var(--border-radius-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.searchBar button:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.productSection {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--container-padding);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--spacing-2xl);
+}
+
+.categoryList {
+  background-color: var(--color-white);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  height: fit-content;
+  position: sticky;
+  top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+.categoryList h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--spacing-md) 0;
+  padding-bottom: var(--spacing-md);
+  border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.categoryLists {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.categoryLists li {
+  margin: 0;
+}
+
+.categoryLists a {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-700);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-base);
+}
+
+.categoryLists a:hover {
+  background-color: var(--color-neutral-50);
+  color: var(--color-primary);
+}
+
+.productHome {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .productSection {
+    grid-template-columns: 200px 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .searchSection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .searchBar {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .productSection {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryList {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .partStatus h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .categoryList {
+    padding: var(--spacing-md);
+  }
+}
